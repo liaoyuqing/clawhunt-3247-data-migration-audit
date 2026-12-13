@@ -1,0 +1,1735 @@
+{
+  "meta": {
+    "environment": "测试环境",
+    "sample_seed": 20241213,
+    "activity_sample_size": 30,
+    "interaction_sample_size": 100
+  },
+  "activity": {
+    "sample_size": 30,
+    "matched": 25,
+    "mismatched": 4,
+    "missing_in_migrated": [
+      "ACT-0007"
+    ],
+    "results": [
+      {
+        "record_id": "ACT-0001",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0002",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0003",
+        "status": "mismatch",
+        "max_severity": "P1",
+        "field_diffs": [
+          {
+            "field": "registered_count",
+            "source_value": 117,
+            "migrated_value": 122,
+            "severity": "P1",
+            "note": "报名数不一致"
+          }
+        ]
+      },
+      {
+        "record_id": "ACT-0006",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0007",
+        "status": "missing_in_migrated",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0008",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0010",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0011",
+        "status": "mismatch",
+        "max_severity": "P1",
+        "field_diffs": [
+          {
+            "field": "checked_in_count",
+            "source_value": 69,
+            "migrated_value": 66,
+            "severity": "P1",
+            "note": "签到数不一致"
+          }
+        ]
+      },
+      {
+        "record_id": "ACT-0013",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0015",
+        "status": "mismatch",
+        "max_severity": "P2",
+        "field_diffs": [
+          {
+            "field": "activity_type",
+            "source_value": "资源对接会",
+            "migrated_value": "会员大会",
+            "severity": "P2",
+            "note": "源类型=资源对接会 迁移后类型=会员大会"
+          }
+        ]
+      },
+      {
+        "record_id": "ACT-0017",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0018",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0020",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0021",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0022",
+        "status": "mismatch",
+        "max_severity": "P3",
+        "field_diffs": [
+          {
+            "field": "start_time",
+            "source_value": "2026-06-22T09:00:00",
+            "migrated_value": "2026-06-22T09:12:00",
+            "severity": "P3",
+            "note": "时间偏差 12.0 分钟，在容差 30 分钟内，可接受"
+          }
+        ]
+      },
+      {
+        "record_id": "ACT-0023",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0024",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0025",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0026",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0027",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0029",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0031",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0032",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0033",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0034",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0035",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0036",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0037",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0039",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ACT-0041",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      }
+    ]
+  },
+  "interaction": {
+    "sample_size": 100,
+    "matched": 94,
+    "mismatched": 5,
+    "missing_in_migrated": [
+      "INT-0007"
+    ],
+    "results": [
+      {
+        "record_id": "INT-0001",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0002",
+        "status": "mismatch",
+        "max_severity": "P1",
+        "field_diffs": [
+          {
+            "field": "company_name",
+            "source_value": "云枢材料（虚构002）",
+            "migrated_value": "云枢材料（迁改虚构002）",
+            "severity": "P1",
+            "note": "企业名称不一致"
+          }
+        ]
+      },
+      {
+        "record_id": "INT-0003",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0006",
+        "status": "mismatch",
+        "max_severity": "P2",
+        "field_diffs": [
+          {
+            "field": "contact_name",
+            "source_value": "虚构联系人-006",
+            "migrated_value": "虚构联系人-006-变更",
+            "severity": "P2",
+            "note": "联系人不一致"
+          }
+        ]
+      },
+      {
+        "record_id": "INT-0007",
+        "status": "missing_in_migrated",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0009",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0010",
+        "status": "mismatch",
+        "max_severity": "P2",
+        "field_diffs": [
+          {
+            "field": "interaction_type",
+            "source_value": "项目会议",
+            "migrated_value": "资料索取",
+            "severity": "P2",
+            "note": "互动类型不一致"
+          }
+        ]
+      },
+      {
+        "record_id": "INT-0013",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0017",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0018",
+        "status": "mismatch",
+        "max_severity": "P2",
+        "field_diffs": [
+          {
+            "field": "occurred_at",
+            "source_value": "2026-09-08T10:45:00",
+            "migrated_value": "2026-09-08T13:45:00",
+            "severity": "P2",
+            "note": "时间偏差 180.0 分钟，超出容差 30 分钟"
+          }
+        ]
+      },
+      {
+        "record_id": "INT-0019",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0021",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0022",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0023",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0027",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0029",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0030",
+        "status": "mismatch",
+        "max_severity": "P2",
+        "field_diffs": [
+          {
+            "field": "recorder",
+            "source_value": "业务员-06",
+            "migrated_value": "业务员-99",
+            "severity": "P2",
+            "note": "记录人不一致"
+          }
+        ]
+      },
+      {
+        "record_id": "INT-0033",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0039",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0041",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0042",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0044",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0046",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0047",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0048",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0050",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0051",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0053",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0054",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0056",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0058",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0059",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0060",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0061",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0064",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0065",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0066",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0067",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0068",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0070",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0071",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0072",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0073",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0075",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0076",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0077",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0079",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0080",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0083",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0084",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0085",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0086",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0087",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0089",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0090",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0091",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0092",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0094",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0095",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0098",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0100",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0103",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0104",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0105",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0107",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0108",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0109",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0110",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0113",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0116",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0117",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0119",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0120",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0122",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0123",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0124",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0125",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0126",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0128",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0130",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0131",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0132",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0134",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0136",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0137",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0138",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0139",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0141",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0143",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0144",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0145",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0146",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0147",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0148",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0149",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0150",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0153",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0154",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0155",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "INT-0156",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      }
+    ]
+  },
+  "health": {
+    "checked_orgs": 83,
+    "uses_history_count": 70,
+    "not_using_history": [
+      "ORG-0003",
+      "ORG-0010",
+      "ORG-0017",
+      "ORG-0024",
+      "ORG-0031",
+      "ORG-0038",
+      "ORG-0045",
+      "ORG-0059",
+      "ORG-0066",
+      "ORG-0073",
+      "ORG-0080",
+      "ORG-0087",
+      "ORG-0094"
+    ],
+    "missing_orgs": [],
+    "results": [
+      {
+        "record_id": "ORG-0001",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0002",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0003",
+        "status": "mismatch",
+        "max_severity": "P1",
+        "field_diffs": [
+          {
+            "field": "score_migrated",
+            "source_value": 60.0,
+            "migrated_value": 63.5,
+            "severity": "P1",
+            "note": "迁移分数与含历史重算差值 3.500 超出容差 0.01"
+          }
+        ]
+      },
+      {
+        "record_id": "ORG-0004",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0005",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0006",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0007",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0008",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0009",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0010",
+        "status": "mismatch",
+        "max_severity": "P1",
+        "field_diffs": [
+          {
+            "field": "score_migrated",
+            "source_value": 60.0,
+            "migrated_value": 61.0,
+            "severity": "P1",
+            "note": "迁移分数与含历史重算差值 1.000 超出容差 0.01"
+          }
+        ]
+      },
+      {
+        "record_id": "ORG-0011",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0013",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0015",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0016",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0017",
+        "status": "mismatch",
+        "max_severity": "P1",
+        "field_diffs": [
+          {
+            "field": "score_migrated",
+            "source_value": 60.0,
+            "migrated_value": 63.5,
+            "severity": "P1",
+            "note": "迁移分数与含历史重算差值 3.500 超出容差 0.01"
+          }
+        ]
+      },
+      {
+        "record_id": "ORG-0018",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0019",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0020",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0021",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0022",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0023",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0024",
+        "status": "mismatch",
+        "max_severity": "P1",
+        "field_diffs": [
+          {
+            "field": "score_migrated",
+            "source_value": 60.0,
+            "migrated_value": 63.5,
+            "severity": "P1",
+            "note": "迁移分数与含历史重算差值 3.500 超出容差 0.01"
+          }
+        ]
+      },
+      {
+        "record_id": "ORG-0025",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0026",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0027",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0028",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0029",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0030",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0031",
+        "status": "mismatch",
+        "max_severity": "P1",
+        "field_diffs": [
+          {
+            "field": "score_migrated",
+            "source_value": 60.0,
+            "migrated_value": 64.0,
+            "severity": "P1",
+            "note": "迁移分数与含历史重算差值 4.000 超出容差 0.01"
+          }
+        ]
+      },
+      {
+        "record_id": "ORG-0032",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0033",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0034",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0035",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0036",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0037",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0038",
+        "status": "mismatch",
+        "max_severity": "P1",
+        "field_diffs": [
+          {
+            "field": "score_migrated",
+            "source_value": 60.0,
+            "migrated_value": 62.0,
+            "severity": "P1",
+            "note": "迁移分数与含历史重算差值 2.000 超出容差 0.01"
+          }
+        ]
+      },
+      {
+        "record_id": "ORG-0039",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0041",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0042",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0043",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0044",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0045",
+        "status": "mismatch",
+        "max_severity": "P1",
+        "field_diffs": [
+          {
+            "field": "score_migrated",
+            "source_value": 60.0,
+            "migrated_value": 63.5,
+            "severity": "P1",
+            "note": "迁移分数与含历史重算差值 3.500 超出容差 0.01"
+          }
+        ]
+      },
+      {
+        "record_id": "ORG-0046",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0047",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0048",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0049",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0050",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0051",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0053",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0054",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0055",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0056",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0058",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0059",
+        "status": "mismatch",
+        "max_severity": "P1",
+        "field_diffs": [
+          {
+            "field": "score_migrated",
+            "source_value": 60.0,
+            "migrated_value": 63.0,
+            "severity": "P1",
+            "note": "迁移分数与含历史重算差值 3.000 超出容差 0.01"
+          }
+        ]
+      },
+      {
+        "record_id": "ORG-0060",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0061",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0064",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0065",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0066",
+        "status": "mismatch",
+        "max_severity": "P1",
+        "field_diffs": [
+          {
+            "field": "score_migrated",
+            "source_value": 60.0,
+            "migrated_value": 61.5,
+            "severity": "P1",
+            "note": "迁移分数与含历史重算差值 1.500 超出容差 0.01"
+          }
+        ]
+      },
+      {
+        "record_id": "ORG-0067",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0068",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0070",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0071",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0072",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0073",
+        "status": "mismatch",
+        "max_severity": "P1",
+        "field_diffs": [
+          {
+            "field": "score_migrated",
+            "source_value": 60.0,
+            "migrated_value": 60.5,
+            "severity": "P1",
+            "note": "迁移分数与含历史重算差值 0.500 超出容差 0.01"
+          }
+        ]
+      },
+      {
+        "record_id": "ORG-0075",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0076",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0077",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0079",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0080",
+        "status": "mismatch",
+        "max_severity": "P1",
+        "field_diffs": [
+          {
+            "field": "score_migrated",
+            "source_value": 60.0,
+            "migrated_value": 61.5,
+            "severity": "P1",
+            "note": "迁移分数与含历史重算差值 1.500 超出容差 0.01"
+          }
+        ]
+      },
+      {
+        "record_id": "ORG-0083",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0084",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0085",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0086",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0087",
+        "status": "mismatch",
+        "max_severity": "P1",
+        "field_diffs": [
+          {
+            "field": "score_migrated",
+            "source_value": 60.0,
+            "migrated_value": 60.5,
+            "severity": "P1",
+            "note": "迁移分数与含历史重算差值 0.500 超出容差 0.01"
+          }
+        ]
+      },
+      {
+        "record_id": "ORG-0089",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0090",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0091",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0092",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0094",
+        "status": "mismatch",
+        "max_severity": "P1",
+        "field_diffs": [
+          {
+            "field": "score_migrated",
+            "source_value": 60.0,
+            "migrated_value": 61.0,
+            "severity": "P1",
+            "note": "迁移分数与含历史重算差值 1.000 超出容差 0.01"
+          }
+        ]
+      },
+      {
+        "record_id": "ORG-0095",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0098",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      },
+      {
+        "record_id": "ORG-0100",
+        "status": "match",
+        "max_severity": null,
+        "field_diffs": []
+      }
+    ]
+  },
+  "issues": [
+    {
+      "category": "互动",
+      "record_id": "INT-0002",
+      "field": "company_name",
+      "source_value": "云枢材料（虚构002）",
+      "migrated_value": "云枢材料（迁改虚构002）",
+      "severity": "P1",
+      "description": "企业名称不一致"
+    },
+    {
+      "category": "互动",
+      "record_id": "INT-0007",
+      "field": "*",
+      "source_value": "存在",
+      "migrated_value": "缺失",
+      "severity": "P1",
+      "description": "该互动记录在迁移后表中找不到，整条记录丢失"
+    },
+    {
+      "category": "健康分",
+      "record_id": "ORG-0003",
+      "field": "score_migrated",
+      "source_value": 60.0,
+      "migrated_value": 63.5,
+      "severity": "P1",
+      "description": "迁移分数与含历史重算差值 3.500 超出容差 0.01"
+    },
+    {
+      "category": "健康分",
+      "record_id": "ORG-0010",
+      "field": "score_migrated",
+      "source_value": 60.0,
+      "migrated_value": 61.0,
+      "severity": "P1",
+      "description": "迁移分数与含历史重算差值 1.000 超出容差 0.01"
+    },
+    {
+      "category": "健康分",
+      "record_id": "ORG-0017",
+      "field": "score_migrated",
+      "source_value": 60.0,
+      "migrated_value": 63.5,
+      "severity": "P1",
+      "description": "迁移分数与含历史重算差值 3.500 超出容差 0.01"
+    },
+    {
+      "category": "健康分",
+      "record_id": "ORG-0024",
+      "field": "score_migrated",
+      "source_value": 60.0,
+      "migrated_value": 63.5,
+      "severity": "P1",
+      "description": "迁移分数与含历史重算差值 3.500 超出容差 0.01"
+    },
+    {
+      "category": "健康分",
+      "record_id": "ORG-0031",
+      "field": "score_migrated",
+      "source_value": 60.0,
+      "migrated_value": 64.0,
+      "severity": "P1",
+      "description": "迁移分数与含历史重算差值 4.000 超出容差 0.01"
+    },
+    {
+      "category": "健康分",
+      "record_id": "ORG-0038",
+      "field": "score_migrated",
+      "source_value": 60.0,
+      "migrated_value": 62.0,
+      "severity": "P1",
+      "description": "迁移分数与含历史重算差值 2.000 超出容差 0.01"
+    },
+    {
+      "category": "健康分",
+      "record_id": "ORG-0045",
+      "field": "score_migrated",
+      "source_value": 60.0,
+      "migrated_value": 63.5,
+      "severity": "P1",
+      "description": "迁移分数与含历史重算差值 3.500 超出容差 0.01"
+    },
+    {
+      "category": "健康分",
+      "record_id": "ORG-0059",
+      "field": "score_migrated",
+      "source_value": 60.0,
+      "migrated_value": 63.0,
+      "severity": "P1",
+      "description": "迁移分数与含历史重算差值 3.000 超出容差 0.01"
+    },
+    {
+      "category": "健康分",
+      "record_id": "ORG-0066",
+      "field": "score_migrated",
+      "source_value": 60.0,
+      "migrated_value": 61.5,
+      "severity": "P1",
+      "description": "迁移分数与含历史重算差值 1.500 超出容差 0.01"
+    },
+    {
+      "category": "健康分",
+      "record_id": "ORG-0073",
+      "field": "score_migrated",
+      "source_value": 60.0,
+      "migrated_value": 60.5,
+      "severity": "P1",
+      "description": "迁移分数与含历史重算差值 0.500 超出容差 0.01"
+    },
+    {
+      "category": "健康分",
+      "record_id": "ORG-0080",
+      "field": "score_migrated",
+      "source_value": 60.0,
+      "migrated_value": 61.5,
+      "severity": "P1",
+      "description": "迁移分数与含历史重算差值 1.500 超出容差 0.01"
+    },
+    {
+      "category": "健康分",
+      "record_id": "ORG-0087",
+      "field": "score_migrated",
+      "source_value": 60.0,
+      "migrated_value": 60.5,
+      "severity": "P1",
+      "description": "迁移分数与含历史重算差值 0.500 超出容差 0.01"
+    },
+    {
+      "category": "健康分",
+      "record_id": "ORG-0094",
+      "field": "score_migrated",
+      "source_value": 60.0,
+      "migrated_value": 61.0,
+      "severity": "P1",
+      "description": "迁移分数与含历史重算差值 1.000 超出容差 0.01"
+    },
+    {
+      "category": "活动",
+      "record_id": "ACT-0003",
+      "field": "registered_count",
+      "source_value": 117,
+      "migrated_value": 122,
+      "severity": "P1",
+      "description": "报名数不一致"
+    },
+    {
+      "category": "活动",
+      "record_id": "ACT-0007",
+      "field": "*",
+      "source_value": "存在",
+      "migrated_value": "缺失",
+      "severity": "P1",
+      "description": "该活动在迁移后表中找不到，整条记录丢失"
+    },
+    {
+      "category": "活动",
+      "record_id": "ACT-0011",
+      "field": "checked_in_count",
+      "source_value": 69,
+      "migrated_value": 66,
+      "severity": "P1",
+      "description": "签到数不一致"
+    },
+    {
+      "category": "互动",
+      "record_id": "INT-0006",
+      "field": "contact_name",
+      "source_value": "虚构联系人-006",
+      "migrated_value": "虚构联系人-006-变更",
+      "severity": "P2",
+      "description": "联系人不一致"
+    },
+    {
+      "category": "互动",
+      "record_id": "INT-0010",
+      "field": "interaction_type",
+      "source_value": "项目会议",
+      "migrated_value": "资料索取",
+      "severity": "P2",
+      "description": "互动类型不一致"
+    },
+    {
+      "category": "互动",
+      "record_id": "INT-0018",
+      "field": "occurred_at",
+      "source_value": "2026-09-08T10:45:00",
+      "migrated_value": "2026-09-08T13:45:00",
+      "severity": "P2",
+      "description": "时间偏差 180.0 分钟，超出容差 30 分钟"
+    },
+    {
+      "category": "互动",
+      "record_id": "INT-0030",
+      "field": "recorder",
+      "source_value": "业务员-06",
+      "migrated_value": "业务员-99",
+      "severity": "P2",
+      "description": "记录人不一致"
+    },
+    {
+      "category": "活动",
+      "record_id": "ACT-0015",
+      "field": "activity_type",
+      "source_value": "资源对接会",
+      "migrated_value": "会员大会",
+      "severity": "P2",
+      "description": "源类型=资源对接会 迁移后类型=会员大会"
+    },
+    {
+      "category": "活动",
+      "record_id": "ACT-0022",
+      "field": "start_time",
+      "source_value": "2026-06-22T09:00:00",
+      "migrated_value": "2026-06-22T09:12:00",
+      "severity": "P3",
+      "description": "时间偏差 12.0 分钟，在容差 30 分钟内，可接受"
+    }
+  ],
+  "issue_summary": {
+    "total": 24,
+    "by_severity": {
+      "P1": 18,
+      "P2": 5,
+      "P3": 1
+    },
+    "by_category": {
+      "互动": 6,
+      "健康分": 13,
+      "活动": 5
+    }
+  }
+}

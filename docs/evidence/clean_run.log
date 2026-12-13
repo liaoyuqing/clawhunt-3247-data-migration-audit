@@ -1,0 +1,21 @@
+=== CLEAN COPY VERIFICATION (fresh copy of repo/, caches and prior evidence removed) ===
+python=Python 3.11.9
+--- pip install -r requirements.txt ---
+(pip: 仅既有环境 deprecation 提示，无依赖安装动作)
+PIP_EXIT=0
+--- generate fixtures ---
+orgs=100 activities=42 interactions=156
+migrated activities=41 interactions=155
+suspect health orgs=14: ORG-0003, ORG-0010, ORG-0017, ORG-0024, ORG-0031, ORG-0038, ORG-0045, ORG-0052, ORG-0059, ORG-0066, ORG-0073, ORG-0080, ORG-0087, ORG-0094
+GEN_EXIT=0
+--- run audit ---
+=== 抽样核对完成 ===
+活动：抽样 30，一致 25，差异 4，缺失 1
+互动：抽样 100，一致 94，差异 5，缺失 1
+健康分：受检企业 83，确认使用历史互动 70
+问题清单：共 24 条 (P1=18, P2=5, P3=1)
+证据目录：docs/evidence
+AUDIT_EXIT=0
+--- pytest ---
+.............................................                            [100%]
+PYTEST_EXIT=0

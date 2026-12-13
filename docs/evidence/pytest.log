@@ -1,0 +1,12 @@
+============================= test session starts =============================
+collected 45 items
+
+tests\test_activity_audit.py ..........                                  [ 22%]
+tests\test_loader.py ....                                                [ 31%]
+tests\test_pipeline.py ...                                               [ 37%]
+tests\test_issues.py ....                                                [ 46%]
+tests\test_interaction_audit.py .........                                [ 66%]
+tests\test_sampling.py ......                                            [ 80%]
+tests\test_healthscore.py .........                                      [100%]
+
+============================= 45 passed in 0.48s ==============================

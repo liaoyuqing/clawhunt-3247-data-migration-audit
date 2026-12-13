@@ -1,0 +1,11 @@
+# 机读证据日志（固定字段）
+# 需求点 | 检查项 | 期望值 | 实测值 | 证据文件
+本单范围-活动 | 抽取活动场次 | 30 | 30 | docs/evidence/activities_check.csv
+本单范围-活动 | 核对企业报名数/签到数 | 逐条比对并给差异 | 一致 25，差异 4，缺失 1 | docs/evidence/activities_check.csv
+本单范围-活动 | 核对活动类型/时间 | 逐条比对并给差异 | 差异明细见 4 条 | docs/evidence/audit_report.md
+本单范围-互动 | 抽取互动条数 | 100 | 100 | docs/evidence/interactions_check.csv
+本单范围-互动 | 核对企业/联系人/类型/时间/记录人 | 逐条比对并给差异 | 一致 94，差异 5，缺失 1 | docs/evidence/interactions_check.csv
+本单范围-健康分 | 检查健康分是否使用历史互动 | 给出结论 | 受检企业 83，疑似未使用历史互动 13 | docs/evidence/audit_report.md
+交付物 | 核对记录 | 活动+互动逐条核对表 | activities_check.csv + interactions_check.csv | docs/evidence/
+交付物 | 健康分检查结论 | 明确结论 | 见报告第三节 | docs/evidence/audit_report.md
+交付物 | 问题清单（分级） | P1/P2/P3 分级 | 共 24 条：P1=18, P2=5, P3=1 | docs/evidence/audit_report.md
