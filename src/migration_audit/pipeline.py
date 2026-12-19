@@ -1,42 +1,49 @@
-"""End-to-end sampling-audit pipeline."""
+"""End-to-end sampling audit against PostgreSQL 16 migrated tables."""
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
+from sqlalchemy.orm import Session
+
+from . import repository
 from .activity_audit import audit_activities
 from .config import AuditConfig, DEFAULT_CONFIG
+from .db import make_engine, schema_name, server_version
 from .healthscore_audit import audit_health
 from .interaction_audit import audit_interactions
 from .issues import build_issue_list, summarize_issues
-from .loader import load_activities, load_health, load_interactions
-from .report import (write_activity_csv, write_interaction_csv,
-                     write_markdown)
+from .report import write_activity_csv, write_interaction_csv, write_markdown
 from .sampling import sample_activities, sample_interactions
 
 
-def run_audit(source_dir, migrated_dir, out_dir, cfg=None):
-    """Run the full audit and write CSV + Markdown + JSON evidence.
+def run_audit(out_dir, engine=None, cfg=None, schema=None):
+    """Sample from PG staging, compare with PG target tables, write evidence.
 
-    source_dir  -- pre-migration datasets (activities_source.json, ...)
-    migrated_dir -- post-migration datasets
-    out_dir     -- where evidence files are written
+    The auditor reads every compared value with SQL. Source rows come from the
+    PostgreSQL staging tables and the counterpart values come from the migrated
+    activities / interactions tables; health recounts are recomputed from the
+    materialized interactions. No migrated JSON snapshot is consumed.
     """
     cfg = cfg or DEFAULT_CONFIG
-    source_dir = Path(source_dir)
-    migrated_dir = Path(migrated_dir)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    engine = engine or make_engine(schema_name(schema))
+    active_schema = schema or schema_name(schema)
+    version = server_version(engine)
 
-    src_act = load_activities(source_dir / "activities_source.json")["activities"]
-    mig_act = load_activities(migrated_dir / "activities_migrated.json")["activities"]
-    src_int = load_interactions(source_dir / "interactions_source.json")["interactions"]
-    mig_int = load_interactions(migrated_dir / "interactions_migrated.json")["interactions"]
-    health = load_health(migrated_dir / "health_scores.json")["health_scores"]
-
-    act_sample = sample_activities(src_act, cfg.activity_sample_size, cfg.sample_seed)
-    int_sample = sample_interactions(src_int, cfg.interaction_sample_size, cfg.sample_seed)
+    with Session(engine) as session:
+        src_act = repository.read_source_activities(session)
+        src_int = repository.read_source_interactions(session)
+        act_sample = sample_activities(src_act, cfg.activity_sample_size, cfg.sample_seed)
+        int_sample = sample_interactions(src_int, cfg.interaction_sample_size, cfg.sample_seed)
+        mig_act = repository.fetch_target_activities(
+            session, [str(r["activity_id"]) for r in act_sample])
+        mig_int = repository.fetch_target_interactions(
+            session, [str(r["interaction_id"]) for r in int_sample])
+        health = repository.build_health_inputs_from_db(session)
+        counts = repository.database_counts(session)
 
     act_result = audit_activities(act_sample, mig_act, cfg)
     int_result = audit_interactions(int_sample, mig_int, cfg)
@@ -59,7 +66,10 @@ def run_audit(source_dir, migrated_dir, out_dir, cfg=None):
                           out_dir / "interactions_check.csv")
 
     meta = {
-        "environment": "测试环境",
+        "environment": "PostgreSQL 16 测试环境，Alembic 迁移后表 activities / interactions / health_scores",
+        "database_version": version,
+        "schema": active_schema,
+        "database_counts": counts,
         "sample_seed": cfg.sample_seed,
         "activity_sample_size": cfg.activity_sample_size,
         "interaction_sample_size": cfg.interaction_sample_size,

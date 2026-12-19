@@ -21,6 +21,8 @@ def main():
     inter = bundle["interaction"]
     health = bundle["health"]
     summary = bundle["issue_summary"]
+    meta = bundle["meta"]
+    counts = meta.get("database_counts", {})
 
     lines = []
     lines.append("# 机读证据日志（固定字段）")
@@ -28,6 +30,9 @@ def main():
     def row(pt, chk, exp, act, evf):
         lines.append(f"{pt} | {chk} | {exp} | {act} | {evf}")
 
+    row("返修1-PG16核对对象", "迁移后表版本/落库行数", "PostgreSQL 16 实表 activities/interactions/health_scores",
+        f"{meta.get('database_version', '')}；" + "，".join(f"{k}={v}" for k, v in counts.items()),
+        "docs/evidence/migration.log + import.log + audit_run.log")
     row("本单范围-活动", "抽取活动场次", "30",
         act["sample_size"], "docs/evidence/activities_check.csv")
     row("本单范围-活动", "核对企业报名数/签到数", "逐条比对并给差异",
@@ -51,10 +56,13 @@ def main():
         f"共 {summary['total']} 条：P1={summary['by_severity'].get('P1',0)}, "
         f"P2={summary['by_severity'].get('P2',0)}, P3={summary['by_severity'].get('P3',0)}",
         "docs/evidence/audit_report.md")
+    cause = "、".join(f"{k} {v}" for k, v in summary.get("by_cause", {}).items())
+    row("返修2-问题原因分类", "每条问题标注原因类别并汇总条数", "原因类别齐全，条数合计等于问题总数",
+        f"{cause}；合计={sum(summary.get('by_cause', {}).values())}", "docs/evidence/audit_report.md")
 
     out = ev / "ac-states.log"
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"wrote {out}")
+    print("wrote docs/evidence/ac-states.log")
     print("\n".join(lines))
 
 

@@ -1,23 +1,23 @@
-"""Command-line entry point for the migration sampling audit."""
+"""Command-line entry point for the PostgreSQL 16 migration sampling audit."""
 
 from __future__ import annotations
 
 import argparse
 import sys
-from pathlib import Path
 
 from .config import AuditConfig, DEFAULT_CONFIG
+from .db import make_engine, schema_name, server_version
 from .pipeline import run_audit
 
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="migration-audit",
-        description="活动与互动记录迁移抽样核对（虚构数据）",
+        description="活动与互动记录迁移抽样核对（虚构数据，直接查询 PostgreSQL 16）",
     )
-    p.add_argument("--source-dir", required=True, help="迁移前源数据目录")
-    p.add_argument("--migrated-dir", required=True, help="迁移后数据目录")
     p.add_argument("--out-dir", required=True, help="证据输出目录")
+    p.add_argument("--schema", default=None,
+                   help="PostgreSQL schema（默认读 PG16_SCHEMA；连接串只读 PG16_URL）")
     p.add_argument("--seed", type=int, default=DEFAULT_CONFIG.sample_seed)
     p.add_argument("--activities", type=int, default=DEFAULT_CONFIG.activity_sample_size)
     p.add_argument("--interactions", type=int, default=DEFAULT_CONFIG.interaction_sample_size)
@@ -31,12 +31,20 @@ def main(argv=None) -> int:
         interaction_sample_size=args.interactions,
         sample_seed=args.seed,
     )
-    bundle = run_audit(args.source_dir, args.migrated_dir, args.out_dir, cfg)
+    engine = make_engine(schema_name(args.schema))
+    try:
+        print(f"数据库：{server_version(engine)}")
+        bundle = run_audit(args.out_dir, engine=engine, cfg=cfg, schema=args.schema)
+    finally:
+        engine.dispose()
+    meta = bundle["meta"]
     act = bundle["activity"]
     inter = bundle["interaction"]
     health = bundle["health"]
     summary = bundle["issue_summary"]
     print("=== 抽样核对完成 ===")
+    print("schema：{}；库内行数：{}".format(meta["schema"], "，".join(
+        f"{k}={v}" for k, v in meta["database_counts"].items())))
     print(f"活动：抽样 {act['sample_size']}，一致 {act['matched']}，差异 {act['mismatched']}，"
           f"缺失 {len(act['missing_in_migrated'])}")
     print(f"互动：抽样 {inter['sample_size']}，一致 {inter['matched']}，差异 {inter['mismatched']}，"
@@ -46,7 +54,8 @@ def main(argv=None) -> int:
           f"(P1={summary['by_severity'].get('P1', 0)}, "
           f"P2={summary['by_severity'].get('P2', 0)}, "
           f"P3={summary['by_severity'].get('P3', 0)})")
-    print(f"证据目录：{Path(args.out_dir).resolve()}")
+    print("原因分类：" + "，".join(f"{k}={v}" for k, v in summary["by_cause"].items()))
+    print(f"证据目录：{args.out_dir}")
     return 0
 
 

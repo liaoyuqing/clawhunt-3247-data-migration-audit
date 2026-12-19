@@ -1,4 +1,4 @@
-"""Convenience entry point: python -m src.main --source-dir ... --migrated-dir ... --out-dir ..."""
+"""Entry point: python src/main.py --out-dir docs/evidence (reads PG16_URL / PG16_SCHEMA)."""
 from migration_audit.cli import main
 
 if __name__ == "__main__":

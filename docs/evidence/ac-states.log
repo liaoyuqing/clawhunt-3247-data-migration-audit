@@ -1,5 +1,6 @@
 # 机读证据日志（固定字段）
 # 需求点 | 检查项 | 期望值 | 实测值 | 证据文件
+返修1-PG16核对对象 | 迁移后表版本/落库行数 | PostgreSQL 16 实表 activities/interactions/health_scores | PostgreSQL 16.16；src_activities=42，src_interactions=156，activities=41，interactions=155，health_scores=100 | docs/evidence/migration.log + import.log + audit_run.log
 本单范围-活动 | 抽取活动场次 | 30 | 30 | docs/evidence/activities_check.csv
 本单范围-活动 | 核对企业报名数/签到数 | 逐条比对并给差异 | 一致 25，差异 4，缺失 1 | docs/evidence/activities_check.csv
 本单范围-活动 | 核对活动类型/时间 | 逐条比对并给差异 | 差异明细见 4 条 | docs/evidence/audit_report.md
@@ -9,3 +10,4 @@
 交付物 | 核对记录 | 活动+互动逐条核对表 | activities_check.csv + interactions_check.csv | docs/evidence/
 交付物 | 健康分检查结论 | 明确结论 | 见报告第三节 | docs/evidence/audit_report.md
 交付物 | 问题清单（分级） | P1/P2/P3 分级 | 共 24 条：P1=18, P2=5, P3=1 | docs/evidence/audit_report.md
+返修2-问题原因分类 | 每条问题标注原因类别并汇总条数 | 原因类别齐全，条数合计等于问题总数 | 清洗改写 2、整条漏导 2、健康分重算未取历史 13、映射规则错误 5、时间转换 2；合计=24 | docs/evidence/audit_report.md

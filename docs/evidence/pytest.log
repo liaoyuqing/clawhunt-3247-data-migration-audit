@@ -1,12 +1,17 @@
+# 命令（仓库根目录；连接串仅来自 PG16_URL；测试在独立 schema r3247_pytest_delivery 建表并 teardown DROP）
+# python -X utf8 -m pytest -v --color=no --no-header -p no:randomly
+$ python -X utf8 -m pytest -v --color=no --no-header -p no:randomly
 ============================= test session starts =============================
-collected 45 items
+collected 48 items
 
-tests\test_activity_audit.py ..........                                  [ 22%]
-tests\test_loader.py ....                                                [ 31%]
-tests\test_pipeline.py ...                                               [ 37%]
-tests\test_issues.py ....                                                [ 46%]
-tests\test_interaction_audit.py .........                                [ 66%]
-tests\test_sampling.py ......                                            [ 80%]
-tests\test_healthscore.py .........                                      [100%]
+tests\test_activity_audit.py ..........                                  [ 20%]
+tests\test_healthscore.py .........                                      [ 39%]
+tests\test_interaction_audit.py .........                                [ 58%]
+tests\test_issues.py .....                                               [ 68%]
+tests\test_loader.py ....                                                [ 77%]
+tests\test_pipeline.py .....                                             [ 87%]
+tests\test_sampling.py ......                                            [100%]
 
-============================= 45 passed in 0.48s ==============================
+============================= 48 passed in 18.48s =============================
+
+exit=0

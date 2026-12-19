@@ -1,21 +1,21 @@
-=== CLEAN COPY VERIFICATION (fresh copy of repo/, caches and prior evidence removed) ===
-python=Python 3.11.9
---- pip install -r requirements.txt ---
-(pip: 仅既有环境 deprecation 提示，无依赖安装动作)
-PIP_EXIT=0
---- generate fixtures ---
-orgs=100 activities=42 interactions=156
-migrated activities=41 interactions=155
-suspect health orgs=14: ORG-0003, ORG-0010, ORG-0017, ORG-0024, ORG-0031, ORG-0038, ORG-0045, ORG-0052, ORG-0059, ORG-0066, ORG-0073, ORG-0080, ORG-0087, ORG-0094
-GEN_EXIT=0
---- run audit ---
+# 反向对照（独立 PG16 schema r3247_clean_delivery；同一 Alembic/导入桩/核对脚本，--mode clean 关闭故障映射分支；输出目录为临时目录）
+# 该 schema 已由 python -m alembic -c alembic.ini upgrade head 建表（exit 0，日志同 migration.log 结构）
+$ python -X utf8 scripts/import_stub.py --mode clean
+exit=0
+数据库：PostgreSQL 16.16；schema：r3247_clean_delivery
+导入完成 mode=clean
+源文件暂存：activities=42 interactions=156
+映射写入目标表：activities=42 interactions=156 health_scores=100
+映射阶段跳过（整条漏导）：activities=[] interactions=[]
+
+$ python -X utf8 src/main.py --out-dir <临时目录>
+exit=0
+数据库：PostgreSQL 16.16
 === 抽样核对完成 ===
-活动：抽样 30，一致 25，差异 4，缺失 1
-互动：抽样 100，一致 94，差异 5，缺失 1
-健康分：受检企业 83，确认使用历史互动 70
-问题清单：共 24 条 (P1=18, P2=5, P3=1)
-证据目录：docs/evidence
-AUDIT_EXIT=0
---- pytest ---
-.............................................                            [100%]
-PYTEST_EXIT=0
+schema：r3247_clean_delivery；库内行数：src_activities=42，src_interactions=156，activities=42，interactions=156，health_scores=100
+活动：抽样 30，一致 30，差异 0，缺失 0
+互动：抽样 100，一致 100，差异 0，缺失 0
+健康分：受检企业 83，确认使用历史互动 83
+问题清单：共 0 条 (P1=0, P2=0, P3=0)
+原因分类：
+证据目录：..\tmp-clean-out

@@ -43,7 +43,9 @@ def audit_health(sampled_org_ids: list, health_rows: list,
         if gap_with > tol:
             diffs.append(FieldDiff(
                 "score_migrated", migrated, with_hist, "P1",
-                f"迁移分数与含历史重算差值 {gap_with:.3f} 超出容差 {tol}"))
+                f"迁移分数与含历史重算差值 {gap_with:.3f} 超出容差 {tol}",
+                "健康分重算未取历史",
+                f"重算任务未读取历史互动，落库分数与含历史口径相差 {gap_with:.3f}"))
             not_using_history.append(org_id)
 
         # 2) 该企业确有历史互动时，含历史与不含历史重算是否应存在差异
@@ -51,7 +53,8 @@ def audit_health(sampled_org_ids: list, health_rows: list,
         if interaction_count > 0 and gap_between <= tol:
             diffs.append(FieldDiff(
                 "history_effect", with_hist, without_hist, "P2",
-                "该企业有历史互动，但含/不含历史重算结果一致，历史数据未体现出贡献"))
+                "该企业有历史互动，但含/不含历史重算结果一致，历史数据未体现出贡献",
+                "健康分重算未取历史", "历史互动权重未进入重算，含与不含历史得分无差异"))
             not_using_history.append(org_id)
 
         # 仅当没有任何差异时，才判定「使用了历史互动」

@@ -1,6 +1,15 @@
 {
   "meta": {
-    "environment": "测试环境",
+    "environment": "PostgreSQL 16 测试环境，Alembic 迁移后表 activities / interactions / health_scores",
+    "database_version": "PostgreSQL 16.16",
+    "schema": "r3247_audit_delivery",
+    "database_counts": {
+      "src_activities": 42,
+      "src_interactions": 156,
+      "activities": 41,
+      "interactions": 155,
+      "health_scores": 100
+    },
     "sample_seed": 20241213,
     "activity_sample_size": 30,
     "interaction_sample_size": 100
@@ -35,7 +44,9 @@
             "source_value": 117,
             "migrated_value": 122,
             "severity": "P1",
-            "note": "报名数不一致"
+            "note": "报名数不一致",
+            "cause_category": "映射规则错误",
+            "cause_detail": "报名计数映射重复叠加 +5 批量增量"
           }
         ]
       },
@@ -73,7 +84,9 @@
             "source_value": 69,
             "migrated_value": 66,
             "severity": "P1",
-            "note": "签到数不一致"
+            "note": "签到数不一致",
+            "cause_category": "映射规则错误",
+            "cause_detail": "签到计数映射误扣 3 个不存在的核销回退"
           }
         ]
       },
@@ -93,7 +106,9 @@
             "source_value": "资源对接会",
             "migrated_value": "会员大会",
             "severity": "P2",
-            "note": "源类型=资源对接会 迁移后类型=会员大会"
+            "note": "源类型=资源对接会 迁移后类型=会员大会",
+            "cause_category": "映射规则错误",
+            "cause_detail": "活动类型枚举映射取错目标值"
           }
         ]
       },
@@ -131,7 +146,9 @@
             "source_value": "2026-06-22T09:00:00",
             "migrated_value": "2026-06-22T09:12:00",
             "severity": "P3",
-            "note": "时间偏差 12.0 分钟，在容差 30 分钟内，可接受"
+            "note": "时间偏差 12.0 分钟，在容差 30 分钟内，可接受",
+            "cause_category": "时间转换",
+            "cause_detail": "导入时间转换额外叠加 12.0 分钟偏移（源与目标时间值之差）"
           }
         ]
       },
@@ -251,7 +268,9 @@
             "source_value": "云枢材料（虚构002）",
             "migrated_value": "云枢材料（迁改虚构002）",
             "severity": "P1",
-            "note": "企业名称不一致"
+            "note": "企业名称不一致",
+            "cause_category": "清洗改写",
+            "cause_detail": "企业名称清洗规则误替换虚构数据标记"
           }
         ]
       },
@@ -271,7 +290,9 @@
             "source_value": "虚构联系人-006",
             "migrated_value": "虚构联系人-006-变更",
             "severity": "P2",
-            "note": "联系人不一致"
+            "note": "联系人不一致",
+            "cause_category": "清洗改写",
+            "cause_detail": "联系人清洗规则无条件追加“-变更”后缀"
           }
         ]
       },
@@ -297,7 +318,9 @@
             "source_value": "项目会议",
             "migrated_value": "资料索取",
             "severity": "P2",
-            "note": "互动类型不一致"
+            "note": "互动类型不一致",
+            "cause_category": "映射规则错误",
+            "cause_detail": "互动类型枚举映射落到错误的目标类别"
           }
         ]
       },
@@ -323,7 +346,9 @@
             "source_value": "2026-09-08T10:45:00",
             "migrated_value": "2026-09-08T13:45:00",
             "severity": "P2",
-            "note": "时间偏差 180.0 分钟，超出容差 30 分钟"
+            "note": "时间偏差 180.0 分钟，超出容差 30 分钟",
+            "cause_category": "时间转换",
+            "cause_detail": "导入时间转换额外叠加 180.0 分钟偏移（源与目标时间值之差）"
           }
         ]
       },
@@ -373,7 +398,9 @@
             "source_value": "业务员-06",
             "migrated_value": "业务员-99",
             "severity": "P2",
-            "note": "记录人不一致"
+            "note": "记录人不一致",
+            "cause_category": "映射规则错误",
+            "cause_detail": "记录人工号映射未命中时回退为默认业务员-99"
           }
         ]
       },
@@ -919,7 +946,9 @@
             "source_value": 60.0,
             "migrated_value": 63.5,
             "severity": "P1",
-            "note": "迁移分数与含历史重算差值 3.500 超出容差 0.01"
+            "note": "迁移分数与含历史重算差值 3.500 超出容差 0.01",
+            "cause_category": "健康分重算未取历史",
+            "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 3.500"
           }
         ]
       },
@@ -969,7 +998,9 @@
             "source_value": 60.0,
             "migrated_value": 61.0,
             "severity": "P1",
-            "note": "迁移分数与含历史重算差值 1.000 超出容差 0.01"
+            "note": "迁移分数与含历史重算差值 1.000 超出容差 0.01",
+            "cause_category": "健康分重算未取历史",
+            "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 1.000"
           }
         ]
       },
@@ -1007,7 +1038,9 @@
             "source_value": 60.0,
             "migrated_value": 63.5,
             "severity": "P1",
-            "note": "迁移分数与含历史重算差值 3.500 超出容差 0.01"
+            "note": "迁移分数与含历史重算差值 3.500 超出容差 0.01",
+            "cause_category": "健康分重算未取历史",
+            "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 3.500"
           }
         ]
       },
@@ -1057,7 +1090,9 @@
             "source_value": 60.0,
             "migrated_value": 63.5,
             "severity": "P1",
-            "note": "迁移分数与含历史重算差值 3.500 超出容差 0.01"
+            "note": "迁移分数与含历史重算差值 3.500 超出容差 0.01",
+            "cause_category": "健康分重算未取历史",
+            "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 3.500"
           }
         ]
       },
@@ -1107,7 +1142,9 @@
             "source_value": 60.0,
             "migrated_value": 64.0,
             "severity": "P1",
-            "note": "迁移分数与含历史重算差值 4.000 超出容差 0.01"
+            "note": "迁移分数与含历史重算差值 4.000 超出容差 0.01",
+            "cause_category": "健康分重算未取历史",
+            "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 4.000"
           }
         ]
       },
@@ -1157,7 +1194,9 @@
             "source_value": 60.0,
             "migrated_value": 62.0,
             "severity": "P1",
-            "note": "迁移分数与含历史重算差值 2.000 超出容差 0.01"
+            "note": "迁移分数与含历史重算差值 2.000 超出容差 0.01",
+            "cause_category": "健康分重算未取历史",
+            "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 2.000"
           }
         ]
       },
@@ -1201,7 +1240,9 @@
             "source_value": 60.0,
             "migrated_value": 63.5,
             "severity": "P1",
-            "note": "迁移分数与含历史重算差值 3.500 超出容差 0.01"
+            "note": "迁移分数与含历史重算差值 3.500 超出容差 0.01",
+            "cause_category": "健康分重算未取历史",
+            "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 3.500"
           }
         ]
       },
@@ -1281,7 +1322,9 @@
             "source_value": 60.0,
             "migrated_value": 63.0,
             "severity": "P1",
-            "note": "迁移分数与含历史重算差值 3.000 超出容差 0.01"
+            "note": "迁移分数与含历史重算差值 3.000 超出容差 0.01",
+            "cause_category": "健康分重算未取历史",
+            "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 3.000"
           }
         ]
       },
@@ -1319,7 +1362,9 @@
             "source_value": 60.0,
             "migrated_value": 61.5,
             "severity": "P1",
-            "note": "迁移分数与含历史重算差值 1.500 超出容差 0.01"
+            "note": "迁移分数与含历史重算差值 1.500 超出容差 0.01",
+            "cause_category": "健康分重算未取历史",
+            "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 1.500"
           }
         ]
       },
@@ -1363,7 +1408,9 @@
             "source_value": 60.0,
             "migrated_value": 60.5,
             "severity": "P1",
-            "note": "迁移分数与含历史重算差值 0.500 超出容差 0.01"
+            "note": "迁移分数与含历史重算差值 0.500 超出容差 0.01",
+            "cause_category": "健康分重算未取历史",
+            "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 0.500"
           }
         ]
       },
@@ -1401,7 +1448,9 @@
             "source_value": 60.0,
             "migrated_value": 61.5,
             "severity": "P1",
-            "note": "迁移分数与含历史重算差值 1.500 超出容差 0.01"
+            "note": "迁移分数与含历史重算差值 1.500 超出容差 0.01",
+            "cause_category": "健康分重算未取历史",
+            "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 1.500"
           }
         ]
       },
@@ -1439,7 +1488,9 @@
             "source_value": 60.0,
             "migrated_value": 60.5,
             "severity": "P1",
-            "note": "迁移分数与含历史重算差值 0.500 超出容差 0.01"
+            "note": "迁移分数与含历史重算差值 0.500 超出容差 0.01",
+            "cause_category": "健康分重算未取历史",
+            "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 0.500"
           }
         ]
       },
@@ -1477,7 +1528,9 @@
             "source_value": 60.0,
             "migrated_value": 61.0,
             "severity": "P1",
-            "note": "迁移分数与含历史重算差值 1.000 超出容差 0.01"
+            "note": "迁移分数与含历史重算差值 1.000 超出容差 0.01",
+            "cause_category": "健康分重算未取历史",
+            "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 1.000"
           }
         ]
       },
@@ -1509,7 +1562,9 @@
       "source_value": "云枢材料（虚构002）",
       "migrated_value": "云枢材料（迁改虚构002）",
       "severity": "P1",
-      "description": "企业名称不一致"
+      "description": "企业名称不一致",
+      "cause_category": "清洗改写",
+      "cause_detail": "企业名称清洗规则误替换虚构数据标记"
     },
     {
       "category": "互动",
@@ -1518,7 +1573,9 @@
       "source_value": "存在",
       "migrated_value": "缺失",
       "severity": "P1",
-      "description": "该互动记录在迁移后表中找不到，整条记录丢失"
+      "description": "该互动记录在迁移后表中找不到，整条记录丢失",
+      "cause_category": "整条漏导",
+      "cause_detail": "导入映射前预筛误跳过整行，目标互动表未执行 INSERT"
     },
     {
       "category": "健康分",
@@ -1527,7 +1584,9 @@
       "source_value": 60.0,
       "migrated_value": 63.5,
       "severity": "P1",
-      "description": "迁移分数与含历史重算差值 3.500 超出容差 0.01"
+      "description": "迁移分数与含历史重算差值 3.500 超出容差 0.01",
+      "cause_category": "健康分重算未取历史",
+      "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 3.500"
     },
     {
       "category": "健康分",
@@ -1536,7 +1595,9 @@
       "source_value": 60.0,
       "migrated_value": 61.0,
       "severity": "P1",
-      "description": "迁移分数与含历史重算差值 1.000 超出容差 0.01"
+      "description": "迁移分数与含历史重算差值 1.000 超出容差 0.01",
+      "cause_category": "健康分重算未取历史",
+      "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 1.000"
     },
     {
       "category": "健康分",
@@ -1545,7 +1606,9 @@
       "source_value": 60.0,
       "migrated_value": 63.5,
       "severity": "P1",
-      "description": "迁移分数与含历史重算差值 3.500 超出容差 0.01"
+      "description": "迁移分数与含历史重算差值 3.500 超出容差 0.01",
+      "cause_category": "健康分重算未取历史",
+      "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 3.500"
     },
     {
       "category": "健康分",
@@ -1554,7 +1617,9 @@
       "source_value": 60.0,
       "migrated_value": 63.5,
       "severity": "P1",
-      "description": "迁移分数与含历史重算差值 3.500 超出容差 0.01"
+      "description": "迁移分数与含历史重算差值 3.500 超出容差 0.01",
+      "cause_category": "健康分重算未取历史",
+      "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 3.500"
     },
     {
       "category": "健康分",
@@ -1563,7 +1628,9 @@
       "source_value": 60.0,
       "migrated_value": 64.0,
       "severity": "P1",
-      "description": "迁移分数与含历史重算差值 4.000 超出容差 0.01"
+      "description": "迁移分数与含历史重算差值 4.000 超出容差 0.01",
+      "cause_category": "健康分重算未取历史",
+      "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 4.000"
     },
     {
       "category": "健康分",
@@ -1572,7 +1639,9 @@
       "source_value": 60.0,
       "migrated_value": 62.0,
       "severity": "P1",
-      "description": "迁移分数与含历史重算差值 2.000 超出容差 0.01"
+      "description": "迁移分数与含历史重算差值 2.000 超出容差 0.01",
+      "cause_category": "健康分重算未取历史",
+      "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 2.000"
     },
     {
       "category": "健康分",
@@ -1581,7 +1650,9 @@
       "source_value": 60.0,
       "migrated_value": 63.5,
       "severity": "P1",
-      "description": "迁移分数与含历史重算差值 3.500 超出容差 0.01"
+      "description": "迁移分数与含历史重算差值 3.500 超出容差 0.01",
+      "cause_category": "健康分重算未取历史",
+      "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 3.500"
     },
     {
       "category": "健康分",
@@ -1590,7 +1661,9 @@
       "source_value": 60.0,
       "migrated_value": 63.0,
       "severity": "P1",
-      "description": "迁移分数与含历史重算差值 3.000 超出容差 0.01"
+      "description": "迁移分数与含历史重算差值 3.000 超出容差 0.01",
+      "cause_category": "健康分重算未取历史",
+      "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 3.000"
     },
     {
       "category": "健康分",
@@ -1599,7 +1672,9 @@
       "source_value": 60.0,
       "migrated_value": 61.5,
       "severity": "P1",
-      "description": "迁移分数与含历史重算差值 1.500 超出容差 0.01"
+      "description": "迁移分数与含历史重算差值 1.500 超出容差 0.01",
+      "cause_category": "健康分重算未取历史",
+      "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 1.500"
     },
     {
       "category": "健康分",
@@ -1608,7 +1683,9 @@
       "source_value": 60.0,
       "migrated_value": 60.5,
       "severity": "P1",
-      "description": "迁移分数与含历史重算差值 0.500 超出容差 0.01"
+      "description": "迁移分数与含历史重算差值 0.500 超出容差 0.01",
+      "cause_category": "健康分重算未取历史",
+      "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 0.500"
     },
     {
       "category": "健康分",
@@ -1617,7 +1694,9 @@
       "source_value": 60.0,
       "migrated_value": 61.5,
       "severity": "P1",
-      "description": "迁移分数与含历史重算差值 1.500 超出容差 0.01"
+      "description": "迁移分数与含历史重算差值 1.500 超出容差 0.01",
+      "cause_category": "健康分重算未取历史",
+      "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 1.500"
     },
     {
       "category": "健康分",
@@ -1626,7 +1705,9 @@
       "source_value": 60.0,
       "migrated_value": 60.5,
       "severity": "P1",
-      "description": "迁移分数与含历史重算差值 0.500 超出容差 0.01"
+      "description": "迁移分数与含历史重算差值 0.500 超出容差 0.01",
+      "cause_category": "健康分重算未取历史",
+      "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 0.500"
     },
     {
       "category": "健康分",
@@ -1635,7 +1716,9 @@
       "source_value": 60.0,
       "migrated_value": 61.0,
       "severity": "P1",
-      "description": "迁移分数与含历史重算差值 1.000 超出容差 0.01"
+      "description": "迁移分数与含历史重算差值 1.000 超出容差 0.01",
+      "cause_category": "健康分重算未取历史",
+      "cause_detail": "重算任务未读取历史互动，落库分数与含历史口径相差 1.000"
     },
     {
       "category": "活动",
@@ -1644,7 +1727,9 @@
       "source_value": 117,
       "migrated_value": 122,
       "severity": "P1",
-      "description": "报名数不一致"
+      "description": "报名数不一致",
+      "cause_category": "映射规则错误",
+      "cause_detail": "报名计数映射重复叠加 +5 批量增量"
     },
     {
       "category": "活动",
@@ -1653,7 +1738,9 @@
       "source_value": "存在",
       "migrated_value": "缺失",
       "severity": "P1",
-      "description": "该活动在迁移后表中找不到，整条记录丢失"
+      "description": "该活动在迁移后表中找不到，整条记录丢失",
+      "cause_category": "整条漏导",
+      "cause_detail": "导入映射前预筛误跳过整行，目标活动表未执行 INSERT"
     },
     {
       "category": "活动",
@@ -1662,7 +1749,9 @@
       "source_value": 69,
       "migrated_value": 66,
       "severity": "P1",
-      "description": "签到数不一致"
+      "description": "签到数不一致",
+      "cause_category": "映射规则错误",
+      "cause_detail": "签到计数映射误扣 3 个不存在的核销回退"
     },
     {
       "category": "互动",
@@ -1671,7 +1760,9 @@
       "source_value": "虚构联系人-006",
       "migrated_value": "虚构联系人-006-变更",
       "severity": "P2",
-      "description": "联系人不一致"
+      "description": "联系人不一致",
+      "cause_category": "清洗改写",
+      "cause_detail": "联系人清洗规则无条件追加“-变更”后缀"
     },
     {
       "category": "互动",
@@ -1680,7 +1771,9 @@
       "source_value": "项目会议",
       "migrated_value": "资料索取",
       "severity": "P2",
-      "description": "互动类型不一致"
+      "description": "互动类型不一致",
+      "cause_category": "映射规则错误",
+      "cause_detail": "互动类型枚举映射落到错误的目标类别"
     },
     {
       "category": "互动",
@@ -1689,7 +1782,9 @@
       "source_value": "2026-09-08T10:45:00",
       "migrated_value": "2026-09-08T13:45:00",
       "severity": "P2",
-      "description": "时间偏差 180.0 分钟，超出容差 30 分钟"
+      "description": "时间偏差 180.0 分钟，超出容差 30 分钟",
+      "cause_category": "时间转换",
+      "cause_detail": "导入时间转换额外叠加 180.0 分钟偏移（源与目标时间值之差）"
     },
     {
       "category": "互动",
@@ -1698,7 +1793,9 @@
       "source_value": "业务员-06",
       "migrated_value": "业务员-99",
       "severity": "P2",
-      "description": "记录人不一致"
+      "description": "记录人不一致",
+      "cause_category": "映射规则错误",
+      "cause_detail": "记录人工号映射未命中时回退为默认业务员-99"
     },
     {
       "category": "活动",
@@ -1707,7 +1804,9 @@
       "source_value": "资源对接会",
       "migrated_value": "会员大会",
       "severity": "P2",
-      "description": "源类型=资源对接会 迁移后类型=会员大会"
+      "description": "源类型=资源对接会 迁移后类型=会员大会",
+      "cause_category": "映射规则错误",
+      "cause_detail": "活动类型枚举映射取错目标值"
     },
     {
       "category": "活动",
@@ -1716,7 +1815,9 @@
       "source_value": "2026-06-22T09:00:00",
       "migrated_value": "2026-06-22T09:12:00",
       "severity": "P3",
-      "description": "时间偏差 12.0 分钟，在容差 30 分钟内，可接受"
+      "description": "时间偏差 12.0 分钟，在容差 30 分钟内，可接受",
+      "cause_category": "时间转换",
+      "cause_detail": "导入时间转换额外叠加 12.0 分钟偏移（源与目标时间值之差）"
     }
   ],
   "issue_summary": {
@@ -1730,6 +1831,13 @@
       "互动": 6,
       "健康分": 13,
       "活动": 5
+    },
+    "by_cause": {
+      "清洗改写": 2,
+      "整条漏导": 2,
+      "健康分重算未取历史": 13,
+      "映射规则错误": 5,
+      "时间转换": 2
     }
   }
 }

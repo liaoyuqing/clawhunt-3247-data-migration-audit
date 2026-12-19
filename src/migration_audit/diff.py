@@ -15,6 +15,8 @@ class FieldDiff:
     migrated_value: object
     severity: str  # P1 / P2 / P3
     note: str = ""
+    cause: str = ""
+    cause_detail: str = ""
 
     def as_dict(self) -> dict:
         return {
@@ -23,6 +25,8 @@ class FieldDiff:
             "migrated_value": self.migrated_value,
             "severity": self.severity,
             "note": self.note,
+            "cause_category": self.cause,
+            "cause_detail": self.cause_detail,
         }
 
 
@@ -71,19 +75,23 @@ def compare_time(source: str, migrated: str, tolerance_minutes: int,
         b = parse_time(migrated)
     except ValueError as exc:
         return FieldDiff(field_name, source, migrated, "P1",
-                         f"时间格式无法解析: {exc}")
+                         f"时间格式无法解析: {exc}", "时间转换",
+                         "导入时间转换输出不可解析的时间值")
     delta = abs((a - b).total_seconds()) / 60.0
     if delta == 0:
         return None
+    detail = f"导入时间转换额外叠加 {delta:.1f} 分钟偏移（源与目标时间值之差）"
     if delta <= tolerance_minutes:
         return FieldDiff(field_name, source, migrated, "P3",
-                         f"时间偏差 {delta:.1f} 分钟，在容差 {tolerance_minutes} 分钟内，可接受")
+                         f"时间偏差 {delta:.1f} 分钟，在容差 {tolerance_minutes} 分钟内，可接受",
+                         "时间转换", detail)
     return FieldDiff(field_name, source, migrated, "P2",
-                     f"时间偏差 {delta:.1f} 分钟，超出容差 {tolerance_minutes} 分钟")
+                     f"时间偏差 {delta:.1f} 分钟，超出容差 {tolerance_minutes} 分钟",
+                     "时间转换", detail)
 
 
 def compare_scalar(source, migrated, field_name: str, severity: str,
-                   note: str = "") -> FieldDiff | None:
+                   note: str = "", cause: str = "", cause_detail: str = "") -> FieldDiff | None:
     if source == migrated:
         return None
-    return FieldDiff(field_name, source, migrated, severity, note)
+    return FieldDiff(field_name, source, migrated, severity, note, cause, cause_detail)

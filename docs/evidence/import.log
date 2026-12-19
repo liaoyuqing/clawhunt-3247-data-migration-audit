@@ -1,0 +1,10 @@
+# 命令（仓库根目录；连接串仅从 PG16_URL 环境变量读取）
+# $env:PG16_SCHEMA = "r3247_audit_delivery"; python -X utf8 scripts/import_stub.py
+$ python -X utf8 scripts/import_stub.py
+数据库：PostgreSQL 16.16；schema：r3247_audit_delivery
+导入完成 mode=drill
+源文件暂存：activities=42 interactions=156
+映射写入目标表：activities=41 interactions=155 health_scores=100
+映射阶段跳过（整条漏导）：activities=['ACT-0007'] interactions=['INT-0007']
+
+exit=0

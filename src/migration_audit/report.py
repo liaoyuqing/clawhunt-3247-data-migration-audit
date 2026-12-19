@@ -82,6 +82,8 @@ def write_markdown(activity_result, interaction_result, health_result,
     lines.append("")
     lines.append(f"- 生成时间：{_now()}")
     lines.append(f"- 数据环境：{meta.get('environment', '测试环境')}，全部为虚构脱敏数据")
+    lines.append(f"- 核对对象：PostgreSQL 16 迁移后表（activities / interactions / health_scores），核对脚本直接查询数据库")
+    lines.append("- 健康分重算：从 PG interactions 表读取迁移后互动，独立重算含历史/不含历史分数，仅与 health_scores.score_migrated 比较")
     lines.append(f"- 抽样种子：{meta.get('sample_seed')}")
     lines.append(f"- 活动抽样：{activity_result['sample_size']} 场")
     lines.append(f"- 互动抽样：{interaction_result['sample_size']} 条")
@@ -133,13 +135,21 @@ def write_markdown(activity_result, interaction_result, health_result,
                  f"P3={summary['by_severity'].get('P3', 0)}")
     cat_txt = "、".join(f"{k} {v}" for k, v in summary['by_category'].items()) or "无"
     lines.append(f"- 按类别：{cat_txt}")
+    by_cause = summary.get("by_cause", {})
+    cause_txt = "、".join(f"{k} {v}" for k, v in sorted(by_cause.items(), key=lambda kv: (-kv[1], kv[0]))) or "无"
+    lines.append(f"- 按原因类别：{cause_txt}")
     lines.append("")
-    lines.append("| 级别 | 类别 | 记录ID | 字段 | 源值 | 迁移值 | 说明 |")
-    lines.append("| --- | --- | --- | --- | --- | --- | --- |")
+    lines.append("下表每条问题均标注原因类别；原因说明指向导入映射/清洗/时间转换/健康分重算的具体规则。")
+    lines.append("")
+    lines.append("| 级别 | 类别 | 记录ID | 字段 | 源值 | 迁移值 | 原因类别 | 现象与原因说明 |")
+    lines.append("| --- | --- | --- | --- | --- | --- | --- | --- |")
     for it in issues:
+        cause = it.get("cause_category", "未分类")
+        detail = it.get("cause_detail", "")
+        explanation = it["description"] + (f"；原因：{detail}" if detail else "")
         lines.append(f"| {it['severity']} | {it['category']} | {it['record_id']} | "
                      f"{it['field']} | {it['source_value']} | {it['migrated_value']} | "
-                     f"{it['description']} |")
+                     f"{cause} | {explanation} |")
     lines.append("")
     p = Path(path)
     p.write_text("\n".join(lines) + "\n", encoding="utf-8")

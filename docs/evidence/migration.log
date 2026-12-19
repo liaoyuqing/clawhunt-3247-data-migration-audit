@@ -1,0 +1,16 @@
+# 命令（在仓库根目录执行；PG16_URL 仅来自环境变量，不写入日志）
+# $env:PG16_SCHEMA = "r3247_audit_delivery"; python -m alembic -c alembic.ini upgrade head
+# 先执行 downgrade base 证明可回退，再 upgrade head 建表；以下为两次运行原始输出
+$ python -m alembic -c alembic.ini downgrade base
+
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0001_pg16_initial -> , Initial PostgreSQL 16 schema: staging, unified activity/interaction, health.
+exit=0
+
+$ python -m alembic -c alembic.ini upgrade head
+
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_pg16_initial, Initial PostgreSQL 16 schema: staging, unified activity/interaction, health.
+exit=0
