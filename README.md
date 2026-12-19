@@ -91,7 +91,7 @@ python -X utf8 -m pytest -v --color=no --no-header -p no:randomly
 - **导入桩（S2-IMP 接口桩）**：`import_source_dir(engine, source_dir, plan=DRILL_PLAN)`。`DRILL_PLAN` 是虚构演练故障目录，只在映射函数内执行：预筛漏行（ACT-0007/INT-0007）、计数/枚举/记录人映射错误、清洗改写、时间转换叠加偏移，以及部分企业健康分重算误走不含历史分支。目标表的值全部在 INSERT 时产生，**不存在先写迁移后 JSON 或事后 UPDATE 改值**；`CLEAN_PLAN` 关闭全部故障分支用于反向对照。
 - **抽样**：从 PG `src_activities` / `src_interactions` 按主键排序后以固定种子 `20241213` 抽 30 / 100 条，与旧版一致。抽样源是暂存表，不读 data JSON 快照进入核对。
 - **活动核对字段**：报名数、签到数、签到≤报名一致性、活动类型（允许别名口径）、活动时间（容差 30 分钟）。互动核对字段：企业、联系人、互动类型、时间（容差 30 分钟）、记录人。
-- **健康分**：`compute_health_score(interactions, include_history) = clamp(60.0 + Σ weight(type), 0, 100)`（桩口径未改）。核对时用 PG `interactions` 的迁移后互动按企业分组，分别独立重算含历史/不含历史分，并只与库内 `health_scores.score_migrated` 比较；8 个 `.01` 容差内为确认，>0.01 或含/不含无差为疑似。受检 83 家，确认 70，疑似 13（样本内企业），问题清单计 13 条 P1。
+- **健康分**：`compute_health_score(interactions, include_history) = clamp(60.0 + Σ weight(type), 0, 100)`（桩口径未改）。核对时用 PG `interactions` 的迁移后互动按企业分组，分别独立重算含历史/不含历史分，并只与库内 `health_scores.score_migrated` 比较；与含历史重算差 ≤0.01 为确认使用，>0.01 或含/不含历史无差为疑似。受检 83 家，确认 70，疑似 13（样本内企业），问题清单计 13 条 P1。
 - **分级**：P1 阻断（数据错误/整条缺失/健康分未用历史），P2 严重（字段偏差、超容差时间漂移、逻辑疑点），P3 提示（容差内时间偏差）。
 - **原因分类**：每条问题除类别/字段/值/现象外，还标 `cause_category` 与 `cause_detail`；`summarize_issues` 返回 `by_cause`。
 
